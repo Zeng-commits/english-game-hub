@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3050"/>
+      <stop offset="1" stop-color="#1b1f38"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#hall)"/>
+
+  <rect x="0" y="330" width="1200" height="90" fill="#262a40"/>
+  <rect x="0" y="330" width="1200" height="10" fill="#333a56"/>
+
+  <g transform="rotate(-8 300 260)">
+    <rect x="170" y="180" width="260" height="160" rx="8" fill="#313a58"/>
+    <rect x="190" y="200" width="220" height="120" rx="4" fill="#22293f"/>
+    <text x="300" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#e8a33d">COME</text>
+    <text x="300" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#8d93a8">单词卡展览</text>
+  </g>
+
+  <g transform="rotate(4 900 260)">
+    <rect x="780" y="180" width="240" height="160" rx="8" fill="#313a58"/>
+    <circle cx="900" cy="240" r="42" fill="#e8a33d"/>
+    <path d="M858 240 l42 -22 l42 22 l-42 22 Z" fill="#f2d47c"/>
+    <text x="900" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#241a05">KING</text>
+    <rect x="830" y="290" width="140" height="8" rx="4" fill="#f2d47c"/>
+  </g>
+
+  <g>
+    <rect x="560" y="60" width="120" height="80" rx="8" fill="#3a3f5c"/>
+    <g stroke="#5b6478" stroke-width="4">
+      <line x1="580" y1="80" x2="660" y2="80"/>
+      <line x1="580" y1="100" x2="660" y2="100"/>
+      <line x1="580" y1="120" x2="660" y2="120"/>
+    </g>
+    <rect x="700" y="70" width="70" height="60" rx="6" fill="#3a3f5c"/>
+    <circle cx="735" cy="100" r="16" fill="#1f232e"/>
+  </g>
+
+  <g fill="#f2eee2" opacity="0.9">
+    <rect x="140" y="90" width="34" height="26" rx="4" transform="rotate(-12 157 103)"/>
+    <rect x="180" y="120" width="34" height="26" rx="4" transform="rotate(10 197 133)"/>
+    <rect x="1030" y="110" width="34" height="26" rx="4" transform="rotate(-8 1047 123)"/>
+    <rect x="1080" y="80" width="34" height="26" rx="4" transform="rotate(14 1097 93)"/>
+  </g>
+
+  <g stroke="#f2d47c" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M420 140 q14 -26 30 -10"/>
+    <path d="M470 120 q14 -26 30 -10"/>
+    <path d="M760 130 q14 -26 30 -10"/>
+  </g>
+
+  <g>
+    <circle cx="620" cy="280" r="14" fill="#e2695f"/>
+    <path d="M606 270 q-14 -14 -6 -24" fill="none" stroke="#e2695f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M634 270 q14 -14 6 -24" fill="none" stroke="#e2695f" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="440" cy="330" r="12" fill="#3cb8a9"/>
+    <circle cx="760" cy="330" r="12" fill="#e8a33d"/>
+  </g>
+
+  <g>
+    <path d="M520 40 q10 -20 22 -8" fill="none" stroke="#f2eee2" stroke-width="4"/>
+    <path d="M550 28 q10 -20 22 -8" fill="none" stroke="#f2eee2" stroke-width="4"/>
+    <path d="M820 50 q10 -20 22 -8" fill="none" stroke="#f2eee2" stroke-width="4"/>
+    <text x="620" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#f2d47c">— 忘情 —</text>
+  </g>
+</svg>

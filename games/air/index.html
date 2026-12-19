@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>问答空战 · Quiz Air Strike</title>
+  <meta name="description" content="问答空战：答对即开炮，两分钟一局，三类题库随时切换，专为英语课堂设计。">
+  <meta name="theme-color" content="#1a1040">
+
+  <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/favicon/favicon-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <div id="loaderOverlay" class="overlay loader-overlay">
+      <div class="loader-brand">
+        <span class="loader-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 38l14-8 6 6 18-16 10 4-10 8-8 6 6 14-8 2-8-12-8 8z"></path>
+            <path d="M12 48l10-10M18 54l8-8"></path>
+          </svg>
+        </span>
+        <h1>问答空战</h1>
+        <p>正在装载作战素材</p>
+      </div>
+      <div class="load-track"><div id="loadBar" class="load-fill"></div></div>
+      <p id="loadText" class="load-text">0%</p>
+    </div>
+
+    <section id="setupView" class="view setup-view">
+      <!-- 3A 主菜单：左侧导航栏 + 右侧动态画面舞台 -->
+      <div class="menu-layout">
+
+        <!-- 左侧导航栏 -->
+        <aside class="menu-rail">
+          <div class="rail-brand">
+            <span class="rail-logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 38l14-8 6 6 18-16 10 4-10 8-8 6 6 14-8 2-8-12-8 8z"></path>
+                <path d="M12 48l10-10M18 54l8-8"></path>
+              </svg>
+            </span>
+            <div class="rail-title">
+              <strong>问答空战</strong>
+              <small>QUIZ AIR STRIKE</small>
+            </div>
+          </div>
+
+          <nav class="rail-nav" aria-label="主菜单">
+            <button id="menuStart" class="rail-item active" type="button" data-panel="home">
+              <span class="rail-ico">▶</span>
+              <span>开始作战</span>
+            </button>
+            <button id="menuSettings" class="rail-item" type="button" data-panel="settings">
+              <span class="rail-ico">⚙</span>
+              <span>设置</span>
+            </button>
+            <button id="menuBank" class="rail-item" type="button" data-panel="bank">
+              <span class="rail-ico">▤</span>
+              <span>题库管理</span>
+            </button>
+            <button id="menuHelp" class="rail-item" type="button" data-panel="help">
+              <span class="rail-ico">?</span>
+              <span>玩法简介</span>
+            </button>
+          </nav>
+
+          <div class="rail-foot">
+            <a class="rail-ghost rail-home" href="../../index.html" title="返回游戏馆">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"></path></svg>
+              <span>游戏馆</span>
+            </a>
+            <button id="fullscreenBtn" class="rail-ghost" type="button" title="全屏">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"></path></svg>
+              <span>全屏</span>
+            </button>
+            <p class="rail-version">v1.0 · 答题即开炮</p>
+          </div>
+        </aside>
+
+        <!-- 右侧舞台 -->
+        <main class="stage">
+          <!-- 默认主画面：动态战场预览 + 大标题 + 开始 -->
+          <section id="stageHome" class="stage-panel home-stage is-active">
+            <canvas id="menuCanvas" class="menu-canvas" width="1920" height="1080"></canvas>
+
+            <div class="home-overlay">
+              <h1 class="home-title">
+                <span class="t-line t-main">问答空战</span>
+                <span class="t-line t-sub">QUIZ AIR STRIKE</span>
+              </h1>
+              <p class="home-tag">答对即开炮 · 两分钟一局 · 越战越带劲</p>
+
+              <button id="startBtn" class="btn btn-green btn-hero" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                <span>开始作战</span>
+              </button>
+
+              <div class="home-brief">
+                <div class="stat-chip"><small>本局题数</small><b id="totalCountText">8</b></div>
+                <div class="stat-chip"><small>战机生命</small><b id="totalLivesText">3</b></div>
+                <div class="stat-chip"><small>每题限时</small><b id="totalTimeText">20s</b></div>
+              </div>
+              <p id="bankNote" class="bank-note"></p>
+            </div>
+          </section>
+
+          <!-- 设置子面板 -->
+          <section id="stageSettings" class="stage-panel settings-stage">
+            <div class="stage-sheet">
+              <header class="stage-head">
+                <div>
+                  <h2>设置</h2>
+                  <p>决定本局题库、时长、生命与音效画面</p>
+                </div>
+                <button id="settingsBackBtn" class="btn btn-grey" type="button">返回主菜单</button>
+              </header>
+
+              <div class="settings-body">
+                <div class="field-group">
+                  <span class="field-label">本局题库</span>
+                  <div class="combine-panel">
+                    <span class="cat-chip cat-ice">一类 互相了解 · <b id="catCountIce">0</b> 题</span>
+                    <span class="cat-chip cat-words">二类 简单单词 · <b id="catCountWords">0</b> 题</span>
+                    <span class="cat-chip cat-habits">三类 学习习惯与方法 · <b id="catCountHabits">0</b> 题</span>
+                  </div>
+                  <p class="combine-note">三类合卷 · 游戏内混合抽题</p>
+                </div>
+
+                <div class="settings-cols">
+                  <div class="settings-col">
+                    <div class="field-group">
+                      <span class="field-label">本局题数</span>
+                      <div id="countChips" class="chip-row">
+                        <button type="button" class="chip" data-count="5">5 题</button>
+                        <button type="button" class="chip active" data-count="8">8 题</button>
+                        <button type="button" class="chip" data-count="10">10 题</button>
+                        <button type="button" class="chip" data-count="15">15 题</button>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <span class="field-label">出题范围</span>
+                      <div id="modeChips" class="chip-row">
+                        <button type="button" class="chip active" data-mode="mix">三类混合</button>
+                        <button type="button" class="chip" data-mode="ice">仅互相了解</button>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <span class="field-label">每题限时</span>
+                      <div id="timeChips" class="chip-row">
+                        <button type="button" class="chip active" data-time="15">15s</button>
+                        <button type="button" class="chip" data-time="20">20s</button>
+                        <button type="button" class="chip" data-time="30">30s</button>
+                        <button type="button" class="chip" data-time="45">45s</button>
+                        <button type="button" class="chip" data-time="60">60s</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="settings-col">
+                    <div class="field-group">
+                      <span class="field-label">战机生命</span>
+                      <div class="stepper">
+                        <button id="livesMinus" class="btn btn-grey btn-square" type="button" title="减少生命">−</button>
+                        <b id="livesVal" class="stepper-val">3</b>
+                        <button id="livesPlus" class="btn btn-grey btn-square" type="button" title="增加生命">+</button>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <span class="field-label">音频</span>
+                      <div class="audio-row">
+                        <label class="switch-row"><span>音效</span>
+                          <input id="sfxToggle" type="checkbox" checked><i class="switch" aria-hidden="true"></i>
+                        </label>
+                        <input id="sfxVol" class="vol-slider" type="range" min="0" max="100" value="80">
+                      </div>
+                      <div class="audio-row">
+                        <label class="switch-row"><span>背景音乐</span>
+                          <input id="bgmToggle" type="checkbox" checked><i class="switch" aria-hidden="true"></i>
+                        </label>
+                        <select id="bgmSelect" class="bgm-select">
+                          <option value="nes">8-bit 电玩</option>
+                          <option value="pizza">街机 Arcade</option>
+                          <option value="sax">星际漫游</option>
+                          <option value="steel">深空战舰</option>
+                          <option value="hit">自由律动</option>
+                        </select>
+                        <input id="bgmVol" class="vol-slider" type="range" min="0" max="100" value="45">
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <span class="field-label">画面</span>
+                      <div class="audio-row">
+                        <label class="switch-row"><span>进入战斗自动全屏</span>
+                          <input id="autoFullscreen" type="checkbox" checked><i class="switch" aria-hidden="true"></i>
+                        </label>
+                        <select id="screenScale" class="bgm-select">
+                          <option value="1">画面 100%</option>
+                          <option value="0.9">画面 90%</option>
+                          <option value="0.8">画面 80%</option>
+                          <option value="0.7">画面 70%</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 玩法简介子面板 -->
+          <section id="stageHelp" class="stage-panel help-stage">
+            <div class="stage-sheet">
+              <header class="stage-head">
+                <div>
+                  <h2>玩法简介</h2>
+                  <p>30 秒上手，两分钟一局</p>
+                </div>
+                <button id="helpBackBtn" class="btn btn-grey" type="button">返回主菜单</button>
+              </header>
+              <ul class="help-list">
+                <li><b>1</b> 选择「出题范围」与「本局题数」，按需调整限时与生命。</li>
+                <li><b>2</b> 进入战斗：怪兽不断从上方下落，你会看到一个英语问题。</li>
+                <li><b>3</b> 答对即开炮，清空来袭的怪兽；连击越多火力越猛。</li>
+                <li><b>4</b> 怪兽触底或撞上战机都会扣命，命数归零则作战结束。</li>
+                <li><b>5</b> 结算看评价：越快、越准，星星越高！</li>
+              </ul>
+            </div>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <section id="editorView" class="view editor-view" hidden>
+      <header class="editor-topbar">
+        <button id="editorBackBtn" class="btn btn-grey btn-icon" type="button" title="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <div class="editor-title">
+          <h2>题库管理</h2>
+          <p>三类题库 · 本地保存</p>
+        </div>
+        <div class="editor-actions">
+          <button id="importBtn" class="btn btn-grey" type="button">导入 JSON</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button id="exportBtn" class="btn btn-grey" type="button">导出 JSON</button>
+          <button id="resetBtn" class="btn btn-yellow" type="button">恢复示例</button>
+          <button id="clearCatBtn" class="btn btn-red" type="button">清空当前</button>
+        </div>
+      </header>
+
+      <div class="editor-body">
+        <nav id="catTabs" class="cat-tabs" aria-label="题库分类"></nav>
+        <div class="list-toolbar">
+          <h3 id="editorTitle">一类 · 互相了解</h3>
+          <button id="addQuestionBtn" class="btn btn-blue" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            <span>新增题目</span>
+          </button>
+        </div>
+        <div id="questionList" class="question-list"></div>
+        <div id="editPanel" class="edit-panel" hidden>
+          <div class="edit-head">
+            <h3 id="editPanelTitle">新增题目</h3>
+            <button id="editCancel" class="btn btn-grey btn-sm" type="button">取消</button>
+          </div>
+          <label class="edit-field">
+            <span>题型</span>
+            <b id="editModeText" class="mode-badge">开放题</b>
+          </label>
+          <label class="edit-field">
+            <span>所属分类</span>
+            <select id="editCategory">
+              <option value="ice">一类 · 互相了解</option>
+              <option value="words">二类 · 简单单词</option>
+              <option value="habits">三类 · 学习习惯与方法</option>
+            </select>
+          </label>
+          <label class="edit-field">
+            <span>难度</span>
+            <select id="editDifficulty">
+              <option value="1">简单</option>
+              <option value="2">中等</option>
+              <option value="3">较难</option>
+            </select>
+          </label>
+          <label class="edit-field">
+            <span>题干</span>
+            <textarea id="editText" rows="2" maxlength="200" placeholder="输入题目，例如：你最喜欢什么颜色？"></textarea>
+          </label>
+          <div id="editOptionsWrap" class="edit-field" hidden>
+            <span>选项与正确答案（勾选正确项，至少 2 项）</span>
+            <div id="editOptions" class="option-rows"></div>
+          </div>
+          <p id="editorError" class="editor-error" hidden></p>
+          <button id="editSave" class="btn btn-green btn-wide" type="button">保存题目</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameView" class="view game-view" hidden>
+      <header class="battle-topbar">
+        <div class="battle-brand">
+          <span class="mini-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 38l14-8 6 6 18-16 10 4-10 8-8 6 6 14-8 2-8-12-8 8z"></path>
+            </svg>
+          </span>
+          <span>问答空战</span>
+        </div>
+        <div class="hud-stats">
+          <div class="hud-item hud-lives">
+            <small>生命</small>
+            <b id="hudLives"></b>
+          </div>
+          <div class="hud-item">
+            <small>得分</small>
+            <b id="hudScore">0</b>
+          </div>
+          <div class="hud-item">
+            <small>连击</small>
+            <b id="hudCombo">0</b>
+          </div>
+          <div class="hud-item">
+            <small>进度</small>
+            <b id="hudProgress">0/0</b>
+          </div>
+        </div>
+        <div class="battle-actions">
+          <button id="battleSfxBtn" class="btn btn-grey btn-icon" type="button" title="音效开关">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+          </button>
+          <button id="battleBgmBtn" class="btn btn-grey btn-icon" type="button" title="音乐开关">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          </button>
+          <button id="battleTrackBtn" class="btn btn-grey btn-icon" type="button" title="切换音乐">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+          </button>
+          <button id="battleFullscreenBtn" class="btn btn-grey btn-icon" type="button" title="全屏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"></path></svg>
+          </button>
+          <button id="battlePauseBtn" class="btn btn-grey btn-icon" type="button" title="暂停">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6v16h4V4zM18 4h-4v16h4V4z"></path></svg>
+          </button>
+          <button id="endGameBtn" class="btn btn-red btn-sm" type="button">结束本局</button>
+        </div>
+      </header>
+
+      <div id="battleWrap" class="battle-wrap">
+        <canvas id="gameCanvas" width="1600" height="900"></canvas>
+        <div id="questionVeil" class="question-veil" hidden></div>
+        <div id="toast" class="toast" hidden></div>
+        <div id="touchHint" class="touch-hint" hidden>← 拖动屏幕移动战机 →</div>
+        <div id="pauseOverlay" class="pause-overlay" hidden>
+          <div class="pause-card">
+            <h2>已暂停</h2>
+            <button id="resumeBtn" class="btn btn-green btn-wide" type="button">继续战斗</button>
+            <button id="pauseEndBtn" class="btn btn-red btn-wide" type="button">结束本局</button>
+            <button id="pauseSetupBtn" class="btn btn-grey btn-wide" type="button">返回设置</button>
+          </div>
+        </div>
+        <div id="qCard" class="question-card" hidden>
+          <div class="q-head">
+            <span id="qCat" class="q-cat">一类 · 互相了解</span>
+            <span id="qDiff" class="q-diff">简单</span>
+            <span class="q-time"><b id="qTimerText">20</b>s</span>
+          </div>
+          <p id="qText" class="q-text"></p>
+          <div id="qOptions" class="q-options"></div>
+          <button id="qOpenBtn" class="btn btn-green btn-fire" type="button" hidden>开炮！</button>
+          <div class="q-timer-track"><div id="qTimerBar" class="q-timer-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultView" class="view result-view" hidden>
+      <div class="result-shell">
+        <div class="result-badge">
+          <div id="resultStars" class="result-stars" aria-label="评价星级">
+            <span class="rs" data-s="1">★</span>
+            <span class="rs" data-s="2">★</span>
+            <span class="rs" data-s="3">★</span>
+          </div>
+          <h2 id="resultTitle">作战结束</h2>
+          <p id="resultRating" class="result-rating">评级</p>
+          <p id="resultPraise" class="result-praise"></p>
+          <p id="resultBoss" class="result-boss" hidden>BOSS 击破！</p>
+          <p id="resultBest" class="result-best">历史最高 0 分</p>
+        </div>
+        <div class="result-grid">
+          <div class="stat-box stat-coral"><small>击杀</small><b id="resKills">0</b></div>
+          <div class="stat-box stat-green"><small>答对</small><b id="resCorrect">0</b></div>
+          <div class="stat-box stat-red"><small>答错 / 超时</small><b id="resWrong">0</b></div>
+          <div class="stat-box stat-blue"><small>正确率</small><b id="resAccuracy">0%</b></div>
+          <div class="stat-box stat-gold"><small>最高连击</small><b id="resCombo">0</b></div>
+        </div>
+        <div class="result-actions">
+          <button id="againBtn" class="btn btn-green btn-hero" type="button">再来一局</button>
+          <button id="resultSetupBtn" class="btn btn-blue btn-wide" type="button">返回设置</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单词侦探社 · 四大案件</title>
+  <meta name="description" content="单词侦探社：把本课单词变成破案线索，在四个原创案件里边探案边记单词。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8a33d'/%3E%3Ccircle cx='28' cy='28' r='12' fill='none' stroke='%23241a05' stroke-width='5'/%3E%3Cpath d='M37 37l12 12' stroke='%23241a05' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>单词侦探社</h1>
+          <p>四大案件 · 边破案边记单词</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="storageStatus" class="storage-status" hidden>本机存储不可用，词单仅在本次打开期间保留</div>
+        <a class="home-link" href="../../index.html" title="返回游戏馆"><span aria-hidden="true">←</span> 游戏馆</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="setupView" class="view">
+        <img class="hero-art setup-hero" src="assets/board.svg" alt="">
+        <div class="setup-layout">
+          <div class="panel list-panel">
+          <div class="panel-head">
+            <div>
+              <h2>词单档案</h2>
+              <p class="panel-sub">课前准备好本课单词</p>
+            </div>
+            <button id="newListBtn" class="btn btn-primary" type="button">新建词单</button>
+          </div>
+          <div class="player-field">
+            <label for="playerNameInput">你的名字</label>
+            <input id="playerNameInput" type="text" maxlength="12" autocomplete="off" placeholder="主角名字">
+          </div>
+          <div class="case-picker">
+            <div class="case-picker-head">
+              <h3>选择案件</h3>
+              <p class="panel-sub">四个原创案件 · 每案 8 个线索词</p>
+            </div>
+            <div id="caseOptions" class="case-options"></div>
+          </div>
+          <div class="case-picker">
+            <div class="case-picker-head">
+              <h3>难度选择</h3>
+              <p class="panel-sub">按年级切换做题形式</p>
+            </div>
+            <div id="levelOptions" class="level-options"></div>
+          </div>
+          <div id="listGrid" class="list-grid"></div>
+            <div id="listEmpty" class="empty-state" hidden>
+              <p>档案柜还是空的</p>
+              <button id="sampleListBtn" class="btn btn-ghost" type="button">载入示例词单</button>
+            </div>
+          </div>
+
+          <div id="editorPanel" class="panel editor-panel" hidden>
+            <div class="panel-head">
+              <div>
+                <h2 id="editorTitle">新建词单</h2>
+                <p class="panel-sub">每行填一个英文单词和中文释义</p>
+              </div>
+              <button id="cancelEditBtn" class="btn btn-ghost" type="button">取消</button>
+            </div>
+            <label class="field">
+              <span>词单名称</span>
+              <input id="listNameInput" type="text" maxlength="40" placeholder="例如：Unit 3 单词">
+            </label>
+            <div id="wordRows" class="word-rows"></div>
+            <button id="addWordBtn" class="btn btn-ghost add-word" type="button">+ 添加一行</button>
+            <div id="editorError" class="editor-error" hidden></div>
+            <button id="saveListBtn" class="btn btn-primary save-list" type="button">保存词单</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameView" class="view" hidden>
+        <div class="game-topbar">
+          <div class="game-title">
+            <span id="gameListName" class="game-list-name"></span>
+            <span class="game-case-row">
+              <span id="gameCaseName" class="game-case-name">单词侦探社</span>
+              <span id="gameLevelName" class="game-level-name"></span>
+              <span id="gamePlayerName" class="game-level-name"></span>
+            </span>
+          </div>
+          <div class="game-stats">
+            <span class="stat">进度 <b id="progressText">0/0</b></span>
+            <span class="stat">得分 <b id="scoreText">0</b></span>
+            <span class="stat">线索 <b id="clueText">0</b></span>
+            <span id="timerStat" class="stat" hidden>限时 <b id="timerText">0</b>s</span>
+          </div>
+          <button id="endGameBtn" class="btn btn-ghost" type="button">结束本局</button>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+
+        <div id="storyArea" class="story-area" hidden>
+          <div class="story-card">
+            <img id="storyScene" class="scene-banner" src="assets/archive.svg" alt="">
+            <div class="story-head">
+              <span class="tag">案件记录</span>
+              <span id="storyStep" class="story-step"></span>
+            </div>
+            <p id="storyText" class="story-text"></p>
+            <div id="choiceArea" class="choice-area" hidden>
+              <p id="choicePrompt" class="choice-prompt"></p>
+              <div class="choice-buttons">
+                <button id="choiceABtn" class="btn choice-btn" type="button"></button>
+                <button id="choiceBBtn" class="btn choice-btn" type="button"></button>
+              </div>
+            </div>
+            <div id="clueChips" class="clue-chips"></div>
+            <button id="continueBtn" class="btn btn-primary continue-btn" type="button">继续</button>
+          </div>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <div class="question-card">
+            <img class="question-scene" src="assets/clue.svg" alt="">
+            <div class="question-head">
+              <span id="typeBadge" class="tag tag-teal"></span>
+              <span id="attemptsText" class="attempts"></span>
+            </div>
+            <p id="promptText" class="prompt-text"></p>
+            <div class="main-content">
+              <div id="wordDisplay" class="word-display"></div>
+              <button id="speakBtn" class="speak-btn" type="button" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                  <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+                </svg>
+                <span>播放读音</span>
+              </button>
+            </div>
+            <div id="spellArea" class="spell-area" hidden>
+              <input id="spellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入学生口述的拼写">
+              <button id="submitSpellBtn" class="btn btn-primary" type="button">提交比对</button>
+            </div>
+            <div id="choiceOptions" class="choice-options" hidden></div>
+            <div id="letterFeedback" class="letter-feedback" hidden></div>
+            <div class="answer-controls">
+              <button id="correctBtn" class="btn btn-ok btn-big" type="button">✓ 答对</button>
+              <button id="wrongBtn" class="btn btn-no btn-big" type="button">✗ 答错</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="wrongFeedback" class="wrong-feedback" hidden>
+          <div class="feedback-card">
+            <div class="story-head">
+              <span class="tag tag-red">记录有误</span>
+              <span class="story-step">重新作答</span>
+            </div>
+            <p id="wrongInfo" class="wrong-info"></p>
+            <div id="letterFeedbackWrong" class="letter-feedback" hidden></div>
+            <button id="retryBtn" class="btn btn-primary" type="button">重新作答</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultView" class="view" hidden>
+        <div class="result-card">
+          <img class="scene-closed" src="assets/closed.svg" alt="">
+          <div id="rankBadge" class="rank-badge">S</div>
+          <h2>结案简报</h2>
+          <p id="resultEnding" class="result-ending"></p>
+          <div class="result-stats">
+            <div class="result-stat"><span>得分</span><b id="resultScore"></b></div>
+            <div class="result-stat"><span>找回档案</span><b id="resultFound"></b></div>
+            <div class="result-stat"><span>首答准确</span><b id="resultAccuracy"></b></div>
+            <div class="result-stat"><span>调查选择</span><b id="resultChoices"></b></div>
+          </div>
+          <div class="review-section">
+            <h3>待复习单词</h3>
+            <div id="reviewWords" class="review-words"></div>
+          </div>
+          <div class="result-actions">
+            <button id="againBtn" class="btn btn-primary" type="button">再来一局</button>
+            <button id="backToListsBtn" class="btn btn-ghost" type="button">返回词单</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="nightshop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131a30"/>
+      <stop offset="1" stop-color="#202642"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#nightshop)"/>
+  <circle cx="1100" cy="70" r="36" fill="#d9dce8"/>
+  <circle cx="1122" cy="84" r="10" fill="#8d93a8"/>
+  <g fill="#f2d47c" opacity="0.85">
+    <circle cx="80" cy="60" r="5"/><circle cx="180" cy="90" r="3"/><circle cx="300" cy="50" r="4"/>
+    <circle cx="760" cy="70" r="4"/><circle cx="900" cy="100" r="5"/>
+  </g>
+
+  <rect x="0" y="300" width="1200" height="120" fill="#1c2438"/>
+  <rect x="0" y="300" width="1200" height="10" fill="#2a3350"/>
+
+  <g transform="rotate(-2 420 260)">
+    <rect x="260" y="180" width="320" height="150" rx="8" fill="#2b3350"/>
+    <text x="420" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#e8a33d">单词小卖部</text>
+    <g stroke="#4a5268" stroke-width="4">
+      <line x1="290" y1="258" x2="550" y2="258"/>
+      <line x1="290" y1="278" x2="520" y2="278"/>
+    </g>
+    <rect x="310" y="300" width="90" height="16" rx="6" fill="#3cb8a9"/>
+    <rect x="420" y="302" width="100" height="14" rx="6" fill="#3cb8a9"/>
+  </g>
+
+  <g>
+    <rect x="760" y="150" width="200" height="180" rx="12" fill="#3a3340"/>
+    <rect x="790" y="180" width="140" height="90" rx="8" fill="#4a4150"/>
+    <text x="860" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#f2d47c">卡片换罐头</text>
+    <rect x="790" y="290" width="60" height="24" rx="6" fill="#e8a33d"/>
+    <rect x="870" y="290" width="60" height="24" rx="6" fill="#3cb8a9"/>
+  </g>
+
+  <g>
+    <rect x="520" y="120" width="60" height="40" rx="6" fill="#3cb8a9" transform="rotate(-10 550 140)"/>
+    <text x="550" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0c2b27" transform="rotate(-10 550 146)">FISH</text>
+    <rect x="640" y="140" width="60" height="40" rx="6" fill="#e2695f" transform="rotate(8 670 160)"/>
+    <text x="670" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2b0b09" transform="rotate(8 670 166)">MEAT</text>
+  </g>
+
+  <g>
+    <path d="M900 90 q30 -40 90 -30" fill="none" stroke="#c98f5f" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="930" cy="96" r="16" fill="#e8a33d"/>
+    <circle cx="908" cy="106" r="16" fill="#e8a33d"/>
+    <circle cx="920" cy="88" r="16" fill="#e8a33d"/>
+    <path d="M960 86 q26 -18 40 -4" fill="none" stroke="#c98f5f" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="986" cy="92" r="16" fill="#e8a33d"/>
+    <path d="M1014 96 q22 0 30 16" fill="none" stroke="#c98f5f" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#f0a148" opacity="0.9">
+    <circle cx="330" cy="340" r="8"/><circle cx="318" cy="328" r="3"/><circle cx="330" cy="324" r="3"/><circle cx="340" cy="326" r="3"/>
+    <circle cx="380" cy="350" r="8"/><circle cx="368" cy="338" r="3"/><circle cx="380" cy="334" r="3"/><circle cx="390" cy="336" r="3"/>
+  </g>
+
+  <g>
+    <path d="M80 260 q0 -34 34 -34 l120 0 q34 0 34 34 l0 46 q0 34 -34 34 l-70 0 -24 22 6 -22 -52 0 q-34 0 -34 -34 Z" fill="#efe9dc"/>
+    <text x="174" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1f232e">卡片换罐头！</text>
+    <text x="174" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#e2695f">猫猫我啊，攒了一整窝</text>
+  </g>
+</svg>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>单词小镇</title>
+  <meta name="description" content="单词小镇：学生记录新学、复习与易混词，老师审批后变成小镇里的红砖、玻璃和金块。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312A092'/%3E%3Cpath d='M12 32 32 15l20 17v18H12z' fill='%23fff'/%3E%3Crect x='27' y='37' width='10' height='13' fill='%2312A092'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <section id="loginView" class="view login-view">
+      <div class="login-shell">
+        <div class="login-art">
+          <div class="brand brand-center">
+            <span class="logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 50h48"></path>
+                <path d="M12 50V30l12-8 10 8 10-12 8 6v26"></path>
+                <path d="M24 50V38h8v12M44 50V34h6v16"></path>
+                <path d="M30 18v-4h4v4"></path>
+              </svg>
+            </span>
+            <div class="brand-text">
+              <h1>单词小镇</h1>
+              <p>Word Town · 成长城市</p>
+            </div>
+          </div>
+          <canvas id="loginTown" class="login-town" width="560" height="300"></canvas>
+        </div>
+
+        <div class="login-form-wrap">
+          <div class="role-tabs" role="tablist" aria-label="端口选择">
+            <button id="roleTabTeacher" class="role-tab active" type="button" data-role="teacher">教师端</button>
+            <button id="roleTabStudent" class="role-tab" type="button" data-role="student">学生端</button>
+          </div>
+
+          <div id="teacherPanel" class="auth-panel">
+            <div id="teacherSetup" class="auth-form" hidden>
+              <h2>设置教师密码</h2>
+              <label class="field">
+                <span>密码</span>
+                <input id="setupPw1" type="password" autocomplete="new-password" maxlength="32" placeholder="至少 4 位">
+              </label>
+              <label class="field">
+                <span>确认密码</span>
+                <input id="setupPw2" type="password" autocomplete="new-password" maxlength="32" placeholder="再次输入">
+              </label>
+              <button id="teacherSetupBtn" class="btn btn-primary btn-block" type="button">创建教师账号</button>
+            </div>
+            <div id="teacherLoginForm" class="auth-form" hidden>
+              <h2>教师登录</h2>
+              <label class="field">
+                <span>密码</span>
+                <input id="teacherPasswordInput" type="password" autocomplete="current-password" maxlength="32" placeholder="教师密码">
+              </label>
+              <button id="teacherLoginBtn" class="btn btn-primary btn-block" type="button">进入教师端</button>
+            </div>
+          </div>
+
+          <div id="studentPanel" class="auth-panel" hidden>
+            <div class="auth-form">
+              <h2>学生登录</h2>
+              <label class="field">
+                <span>选择姓名</span>
+                <select id="studentSelect"></select>
+              </label>
+              <label class="field">
+                <span>密码</span>
+                <input id="studentPasswordInput" type="password" autocomplete="current-password" maxlength="32" placeholder="学生密码">
+              </label>
+              <button id="studentLoginBtn" class="btn btn-primary btn-block" type="button">进入我的小镇</button>
+            </div>
+          </div>
+
+          <p id="loginError" class="form-error" hidden></p>
+
+          <div class="login-note">
+            <p class="login-note-line"><b>新学单词</b> 攒红砖<i></i><b>复习旧词</b> 添玻璃<i></i><b>辨析易混词</b> 换金块</p>
+            <p class="login-note-sub">学生记录学习成果，老师审批通过后，材料会变成小镇里的新建筑。</p>
+          </div>
+          <p class="login-back"><a href="../../index.html"><span aria-hidden="true">←</span> 返回英语游戏馆</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="teacherView" class="view teacher-view" hidden>
+      <header class="topbar">
+        <div class="brand brand-compact">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 50h48"></path>
+              <path d="M12 50V30l12-8 10 8 10-12 8 6v26"></path>
+              <path d="M24 50V38h8v12M44 50V34h6v16"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1>单词小镇</h1>
+            <p>教师端</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="exportBtn" class="btn btn-ghost" type="button" title="导出全部数据">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+            <span>导出</span>
+          </button>
+          <button id="importBtn" class="btn btn-ghost" type="button" title="导入备份数据">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9m0 0 4 4m-4-4-4 4"></path><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"></path></svg>
+            <span>导入</span>
+          </button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button id="changePwBtn" class="btn btn-ghost" type="button" title="修改教师密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            <span>密码</span>
+          </button>
+          <button id="teacherLogoutBtn" class="btn btn-primary" type="button">退出</button>
+        </div>
+      </header>
+
+      <div class="teacher-body">
+        <aside class="side students-side">
+          <div class="side-head">
+            <h2>学生</h2>
+            <button id="addStudentBtn" class="btn btn-primary btn-sm" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              <span>新建</span>
+            </button>
+          </div>
+          <div id="studentList" class="student-list"></div>
+        </aside>
+
+        <main class="main teacher-main">
+          <div id="noStudent" class="empty-state">
+            <p>还没有学生档案</p>
+          </div>
+
+          <div id="teacherStudentPanel" hidden>
+            <section class="stat-grid">
+              <div class="stat-box"><span class="stat-ico ico-brick"></span><span>红砖</span><b id="statNew">0</b></div>
+              <div class="stat-box"><span class="stat-ico ico-glass"></span><span>玻璃块</span><b id="statReview">0</b></div>
+              <div class="stat-box"><span class="stat-ico ico-gold"></span><span>金块</span><b id="statConfuse">0</b></div>
+              <div class="stat-box"><span class="stat-ico ico-book"></span><span>已确认</span><b id="statWords">0</b></div>
+              <div class="stat-box"><span class="stat-ico ico-rank"></span><span>城镇等级</span><b id="statRank">村落</b></div>
+              <div class="stat-box"><span class="stat-ico ico-pending"></span><span>待审批</span><b id="statPending">0</b></div>
+            </section>
+
+            <section class="panel pending-panel">
+              <div class="panel-head">
+                <h2>待审批</h2>
+                <div class="panel-head-actions">
+                  <span id="pendingCount" class="panel-sub"></span>
+                  <button id="approveAllBtn" class="btn btn-primary btn-sm" type="button">全部通过</button>
+                </div>
+              </div>
+              <div id="pendingList" class="records-list"></div>
+            </section>
+
+            <section class="panel reg-panel">
+              <div class="panel-head">
+                <h2>直接补录</h2>
+                <span class="panel-sub">教师代学生登记材料</span>
+              </div>
+              <div class="seg" role="tablist">
+                <button class="seg-btn active" type="button" data-kind="new">新词</button>
+                <button class="seg-btn" type="button" data-kind="review">复习</button>
+                <button class="seg-btn" type="button" data-kind="confuse">易混辨析</button>
+              </div>
+              <div class="reg-form">
+                <div class="form-row">
+                  <label class="field">
+                    <span>数量</span>
+                    <input id="teacherQtyInput" type="number" min="1" max="50" value="1">
+                  </label>
+                  <label class="field">
+                    <span>备注</span>
+                    <input id="teacherNoteInput" type="text" maxlength="80" autocomplete="off" placeholder="可选">
+                  </label>
+                </div>
+                <button id="teacherDirectBtn" class="btn btn-primary" type="button">直接发放材料</button>
+              </div>
+              <p id="regError" class="form-error" hidden></p>
+            </section>
+
+            <section class="panel records-panel">
+              <div class="panel-head">
+                <h2>已通过记录</h2>
+                <div class="panel-head-actions">
+                  <span id="recordsCount" class="panel-sub"></span>
+                  <button id="undoBtn" class="btn btn-ghost btn-sm" type="button" title="撤销最近一条已通过记录">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>
+                    <span>撤销</span>
+                  </button>
+                </div>
+              </div>
+              <div id="recordsList" class="records-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section id="studentView" class="view student-view" hidden>
+      <header class="topbar">
+        <div class="brand brand-compact">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 50h48"></path>
+              <path d="M12 50V30l12-8 10 8 10-12 8 6v26"></path>
+              <path d="M24 50V38h8v12M44 50V34h6v16"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 id="studentViewName">我的小镇</h1>
+            <p id="studentViewRank">村落</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="count-chips">
+            <span class="chip chip-brick">红砖 <b id="stuStatNew">0</b></span>
+            <span class="chip chip-glass">玻璃 <b id="stuStatReview">0</b></span>
+            <span class="chip chip-gold">金块 <b id="stuStatConfuse">0</b></span>
+            <span class="chip chip-pending">待审批 <b id="stuStatPending">0</b></span>
+          </div>
+          <button id="studentLogoutBtn" class="btn btn-primary" type="button">退出</button>
+        </div>
+      </header>
+
+      <div class="student-body">
+        <div class="canvas-wrap">
+          <canvas id="townCanvas" aria-label="小镇地图"></canvas>
+          <div id="townTooltip" class="town-tooltip" hidden></div>
+        </div>
+        <aside class="side student-side">
+          <div class="side-tabs" role="tablist">
+            <button class="side-tab active" type="button" data-stab="records">记录</button>
+            <button class="side-tab" type="button" data-stab="add">添加</button>
+            <button class="side-tab" type="button" data-stab="pending">待审批</button>
+          </div>
+
+          <div id="stabRecords" class="stab">
+            <div class="stab-head">
+              <h2>成长记录</h2>
+              <span id="studentRecordsCount" class="panel-sub"></span>
+            </div>
+            <div id="studentRecordsList" class="records-list"></div>
+          </div>
+
+          <div id="stabAdd" class="stab" hidden>
+            <div class="add-form">
+              <label class="field">
+                <span>新学单词</span>
+                <input id="stuNewQty" type="number" min="0" max="50" value="0">
+              </label>
+              <label class="field">
+                <span>复习旧词</span>
+                <input id="stuReviewQty" type="number" min="0" max="50" value="0">
+              </label>
+              <label class="field">
+                <span>易混辨析</span>
+                <input id="stuConfuseQty" type="number" min="0" max="50" value="0">
+              </label>
+              <label class="field">
+                <span>备注</span>
+                <input id="stuNoteInput" type="text" maxlength="80" autocomplete="off" placeholder="可选">
+              </label>
+              <button id="stuSubmitBtn" class="btn btn-primary btn-block" type="button">提交成长记录</button>
+              <p id="stuRegError" class="form-error" hidden></p>
+            </div>
+          </div>
+
+          <div id="stabPending" class="stab" hidden>
+            <div class="stab-head">
+              <h2>等待审批</h2>
+              <span id="studentPendingCount" class="panel-sub"></span>
+            </div>
+            <div id="studentPendingList" class="records-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div id="studentModal" class="modal" hidden>
+    <div class="modal-card">
+      <h2 id="studentModalTitle">新建学生</h2>
+      <label class="field">
+        <span>姓名</span>
+        <input id="studentNameInput" type="text" maxlength="16" autocomplete="off" placeholder="学生姓名">
+      </label>
+      <label class="field">
+        <span>登录密码</span>
+        <input id="studentPwInput" type="text" maxlength="32" autocomplete="off" placeholder="至少 4 位">
+      </label>
+      <div class="modal-actions">
+        <button id="studentCancelBtn" class="btn btn-ghost" type="button">取消</button>
+        <button id="studentSaveBtn" class="btn btn-primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="passwordModal" class="modal" hidden>
+    <div class="modal-card">
+      <h2>修改教师密码</h2>
+      <label class="field">
+        <span>当前密码</span>
+        <input id="currentPwInput" type="password" maxlength="32" autocomplete="current-password">
+      </label>
+      <label class="field">
+        <span>新密码</span>
+        <input id="newPwInput" type="password" maxlength="32" autocomplete="new-password">
+      </label>
+      <label class="field">
+        <span>确认新密码</span>
+        <input id="newPw2Input" type="password" maxlength="32" autocomplete="new-password">
+      </label>
+      <p id="passwordError" class="form-error" hidden></p>
+      <div class="modal-actions">
+        <button id="passwordCancelBtn" class="btn btn-ghost" type="button">取消</button>
+        <button id="passwordSaveBtn" class="btn btn-primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

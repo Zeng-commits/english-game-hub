@@ -1,0 +1,20 @@
+# 本地 QA 产物、依赖与日志
+_qa/
+.qa/
+node_modules/
+*.log
+
+# 工作区内部记忆
+.workbuddy/
+
+# 游戏验收时自动生成的截图
+games/*/shots/
+games/air/poster/
+
+# 内部备课文档（不对外发布）
+games/detective/剧本-单词侦探破冰.md
+games/detective/网络热梗素材库-四大形态.md
+
+# 本地环境脚本（可能包含密钥，绝不提交）
+set-openai-key.ps1
+.env

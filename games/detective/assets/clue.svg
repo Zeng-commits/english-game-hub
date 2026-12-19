@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260">
+  <rect width="720" height="260" fill="#20242f"/>
+  <path d="M0 40 L720 40" stroke="#3b4152" stroke-width="2"/>
+
+  <path d="M120 40 L330 130 L520 40 L640 90" stroke="#e2695f" stroke-width="3" fill="none"/>
+  <circle cx="120" cy="40" r="6" fill="#e8a33d"/>
+  <circle cx="520" cy="40" r="6" fill="#e8a33d"/>
+
+  <g transform="rotate(-5 330 150)">
+    <rect x="210" y="70" width="240" height="160" rx="8" fill="#efe9dc"/>
+    <rect x="230" y="92" width="200" height="12" rx="6" fill="#c9bfa8"/>
+    <rect x="230" y="112" width="160" height="12" rx="6" fill="#c9bfa8"/>
+    <text x="330" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="64" font-weight="bold" fill="#1f232e">?</text>
+  </g>
+
+  <g transform="rotate(12 470 150)">
+    <circle cx="470" cy="150" r="74" fill="#e8a33d" opacity="0.10" stroke="#e8a33d" stroke-width="10"/>
+    <circle cx="470" cy="150" r="58" fill="none" stroke="#f2c877" stroke-width="3" opacity="0.6"/>
+    <line x1="520" y1="200" x2="566" y2="246" stroke="#8a5a23" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <text x="640" y="230" font-family="Arial, sans-serif" font-size="18" fill="#3cb8a9" text-anchor="end">CLUE</text>
+</svg>

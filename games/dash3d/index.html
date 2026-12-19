@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>单词冲刺 3D · Word Dash 3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317B8A6'/%3E%3Cpath d='M32 12 50 48H38l-6-12-6 12H14z' fill='%23fff'/%3E%3C/svg%3E">
+  <meta name="description" content="单词冲刺 3D：三车道英语跑酷，看题干、选对门、跨过障碍，把单词跑进记忆里。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="gameCanvas" aria-label="3D 游戏画面"></canvas>
+  <div id="hitFlash" class="hit-flash" hidden></div>
+
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <div class="hud-chip hud-progress">
+        <span class="hud-label">本关单词</span>
+        <b id="gateProgress">0/0</b>
+      </div>
+      <div class="hud-chip hud-score">
+        <span class="hud-label">得分</span>
+        <b id="scoreText">0</b>
+      </div>
+      <div class="hud-right">
+        <div id="hearts" class="hearts"></div>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="暂停" title="暂停">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+            <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div class="hud-chip">
+        <span class="hud-label">距离</span>
+        <b id="distanceText">0m</b>
+      </div>
+      <div id="comboText" class="combo-chip" hidden>连击 ×3</div>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <div id="menuScreen" class="screen menu-screen">
+    <div class="menu-inner">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="16" r="7"></circle>
+            <path d="M13 58c2-12 8-19 19-20 11 1 17 8 19 20"></path>
+            <path d="M19 30c-5-1-8-4-8-8 0-2 1-4 2-5M45 30c5-1 8-4 8-8 0-2-1-4-2-5"></path>
+            <path d="M22 44c6 3 14 3 20 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>单词冲刺 3D</h1>
+          <p>Word Dash 3D · 英语跑酷</p>
+        </div>
+      </header>
+
+      <section class="level-section">
+        <h2>选择关卡</h2>
+        <div id="levelGrid" class="level-grid"></div>
+        <div id="importSection" class="import-section" hidden>
+          <h2>导入单词侦探词单</h2>
+          <div id="importGrid" class="import-grid"></div>
+        </div>
+      </section>
+
+      <footer class="menu-foot">
+        <div class="controls-hint" aria-label="操作提示">
+          <span class="hint-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5h6M12 5v4"></path>
+              <path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path>
+              <path d="M7 15h2M15 15h2"></path>
+            </svg>
+            键盘换道与跳跃
+          </span>
+          <span class="hint-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="12" height="16" rx="2"></rect>
+              <path d="M10 9h4M10 13h4M10 17h2"></path>
+            </svg>
+            手机滑动换道、点按跳跃
+          </span>
+        </div>
+        <div class="menu-actions">
+          <a class="btn btn-ghost btn-home" href="../../index.html">游戏馆</a>
+          <button id="soundBtn" class="btn btn-ghost" type="button">音效 开</button>
+          <button id="startBtn" class="btn btn-primary" type="button" disabled>开始冲刺</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="screen overlay-screen" hidden>
+    <div class="modal-card">
+      <h2>游戏暂停</h2>
+      <p id="pauseLevelName"></p>
+      <div class="modal-actions">
+        <button id="resumeBtn" class="btn btn-primary" type="button">继续游戏</button>
+        <button id="restartBtn" class="btn btn-ghost" type="button">重新开始</button>
+        <button id="quitBtn" class="btn btn-ghost" type="button">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultScreen" class="screen overlay-screen" hidden>
+    <div class="modal-card result-card">
+      <h2 id="resultTitle">通关成功</h2>
+      <div id="resultStars" class="stars"></div>
+      <div class="stat-grid">
+        <div class="stat-box"><span>得分</span><b id="resultScore">0</b></div>
+        <div class="stat-box"><span>答对</span><b id="resultCorrect">0/0</b></div>
+        <div class="stat-box"><span>最高连击</span><b id="resultCombo">0</b></div>
+        <div class="stat-box"><span>剩余生命</span><b id="resultHearts">0</b></div>
+      </div>
+      <div id="wrongReview" class="wrong-review" hidden>
+        <h3>错词复盘</h3>
+        <ul id="wrongList"></ul>
+      </div>
+      <div class="result-actions">
+        <button id="retryBtn" class="btn btn-ghost" type="button">重玩本关</button>
+        <button id="nextBtn" class="btn btn-primary" type="button">下一关</button>
+        <button id="menuBtn" class="btn btn-ghost" type="button">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
