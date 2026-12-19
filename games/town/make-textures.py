@@ -3,7 +3,7 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
-SIZE = 1024
+SIZE = 512
 random.seed(20260815)
 
 
@@ -14,7 +14,7 @@ def grain(img, amount, sigma):
 
 def save(img, name):
     img = img.filter(ImageFilter.GaussianBlur(0.5))
-    img.save('assets/' + name, 'PNG')
+    img.save('assets/' + name, 'JPEG', quality=86, optimize=True, progressive=True)
 
 
 def make_brick():
@@ -167,9 +167,9 @@ def make_grass():
 if __name__ == '__main__':
     import os
     os.makedirs('assets', exist_ok=True)
-    save(make_brick(), 'facade-brick.png')
-    save(make_glass(), 'facade-glass.png')
-    save(make_gold(), 'facade-gold.png')
-    save(make_roof(), 'roof.png')
-    save(make_grass(), 'ground-grass.png')
+    save(make_brick(), 'facade-brick.jpg')
+    save(make_glass(), 'facade-glass.jpg')
+    save(make_gold(), 'facade-gold.jpg')
+    save(make_roof(), 'roof.jpg')
+    save(make_grass(), 'ground-grass.jpg')
     print('textures generated')

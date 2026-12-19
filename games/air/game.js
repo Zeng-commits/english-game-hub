@@ -222,7 +222,8 @@
       for (const key of Object.keys(BGM_TRACKS)) {
         const a = new Audio(BGM_TRACKS[key].src);
         a.loop = true;
-        a.preload = 'auto';
+        // 只预加载当前选中的曲目，其余曲目切过去时再加载，避免首屏一次性下载近 10MB 音频
+        a.preload = key === settings.bgmTrack ? 'auto' : 'none';
         this.bgmNodes[key] = a;
       }
       this.bgmNode = this.bgmNodes[settings.bgmTrack] || this.bgmNodes.nes;
@@ -238,9 +239,18 @@
       else this._ensurePlaying(next);
     },
 
+    _ensureLoaded(node) {
+      if (!node) return;
+      if (node.preload !== 'auto' || node.readyState === 0) {
+        node.preload = 'auto';
+        try { node.load(); } catch (e) { /* ignore */ }
+      }
+    },
+
     // 统一、平滑的曲目过渡：旧曲渐隐的同时新曲渐入（同一时长 + 缓动），避免叠加或断档
     _crossfadeTo(next) {
       if (!next) return;
+      this._ensureLoaded(next);
       const old = this.bgmNode;
       if (old === next) { this._ensurePlaying(next); return; }
       if (!settings.bgm) {
@@ -272,6 +282,7 @@
 
     _ensurePlaying(node) {
       if (!settings.bgm || !node) return;
+      this._ensureLoaded(node);
       try {
         if (node.paused) {
           node.currentTime = 0;
@@ -346,6 +357,7 @@
 
     startBgm(forceFade) {
       if (!settings.bgm || !this.bgmNode) return;
+      this._ensureLoaded(this.bgmNode);
       const target = clamp(settings.bgmVol, 0, 1);
       if (forceFade || this.bgmNode.paused) {
         this.bgmNode.volume = 0;

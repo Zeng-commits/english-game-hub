@@ -1643,11 +1643,11 @@
   function loadAllTextures() {
     if (texturesLoading || !textureAssetsReady) return;
     texturesLoading = true;
-    loadTexture('brick', 'assets/facade-brick.png');
-    loadTexture('glass', 'assets/facade-glass.png');
-    loadTexture('gold', 'assets/facade-gold.png');
-    loadTexture('roof', 'assets/roof.png');
-    loadTexture('grass', 'assets/ground-grass.png');
+    loadTexture('brick', 'assets/facade-brick.jpg');
+    loadTexture('glass', 'assets/facade-glass.jpg');
+    loadTexture('gold', 'assets/facade-gold.jpg');
+    loadTexture('roof', 'assets/roof.jpg');
+    loadTexture('grass', 'assets/ground-grass.jpg');
   }
 
   function loadTexture(key, src) {
