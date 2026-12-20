@@ -1,4 +1,4 @@
-// 英语游戏馆 · 首页交互：导航状态、滚动显现、导航高亮
+// 英语游戏馆 · 首页交互：导航滚动状态、滚动显现
 (function () {
   'use strict';
 
@@ -34,25 +34,5 @@
         if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('in');
       });
     });
-  }
-
-  // 导航当前所在区块高亮
-  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[data-spy]'));
-  var sections = spyLinks.map(function (a) {
-    return document.getElementById(a.getAttribute('data-spy'));
-  }).filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length) {
-    var setCurrent = function (id) {
-      spyLinks.forEach(function (a) {
-        a.classList.toggle('is-current', a.getAttribute('data-spy') === id);
-      });
-    };
-    var spyObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) setCurrent(entry.target.id);
-      });
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-    sections.forEach(function (s) { spyObs.observe(s); });
   }
 })();

@@ -18,3 +18,6 @@ games/detective/网络热梗素材库-四大形态.md
 # 本地环境脚本（可能包含密钥，绝不提交）
 set-openai-key.ps1
 .env
+
+# WorkBuddy 任务卡片元数据
+*.miora
