@@ -4,7 +4,7 @@
 
 四款打开浏览器就能玩的英语小游戏：**单词侦探社**、**单词小镇**、**单词冲刺 3D**、**问答空战**。它们把课堂里最常练的几件事——认词义、听发音、拼单词、复习易混词——分别做成了一局几分钟、孩子愿意主动打开的游戏。
 
-**在线试玩：** <https://zeng-maker-ai.github.io/english-game-hub/>
+**在线试玩：** <https://zeng-commits.github.io/english-game-hub/>
 
 ![英语游戏馆封面](assets/img/og-cover.jpg)
 
